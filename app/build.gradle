@@ -14,11 +14,11 @@ android {
         versionName '1.0'
     }
 
-    // Multiple JAXB dependencies ship the same license resource.
-    // Exclude the duplicate from the APK; this does not affect runtime classes.
+    // JAXB dependencies contain duplicate license and notice resources.
+    // Exclude duplicate metadata from the APK; runtime classes are unaffected.
     packaging {
         resources {
-            excludes += ['META-INF/LICENSE.md']
+            excludes += ['META-INF/LICENSE.md', 'META-INF/NOTICE.md']
         }
     }
 }
