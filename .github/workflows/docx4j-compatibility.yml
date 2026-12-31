@@ -38,10 +38,9 @@ jobs:
           gradle-version: '9.8.2'
       - name: Run DOCX to PDF conversion on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: 'yes'
         with:
           api-level: 35
+          disable-linux-hw-accel: false
           arch: x86_64
           target: google_apis
           disable-animations: true
