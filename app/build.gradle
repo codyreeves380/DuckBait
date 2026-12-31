@@ -13,6 +13,14 @@ android {
         versionCode 1
         versionName '1.0'
     }
+
+    // Multiple JAXB dependencies ship the same license resource.
+    // Exclude the duplicate from the APK; this does not affect runtime classes.
+    packaging {
+        resources {
+            excludes += ['META-INF/LICENSE.md']
+        }
+    }
 }
 
 dependencies {
