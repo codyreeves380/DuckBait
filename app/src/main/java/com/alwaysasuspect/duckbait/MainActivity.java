@@ -201,7 +201,7 @@ public class MainActivity extends Activity {
                         JSONObject county = countyArray.getJSONObject(j);
                         String name = county.optString("name", "").trim();
                         String path = county.optString("template", "").trim();
-                        if (!name.isEmpty() && path.startsWith("pts_templates/")
+                        if (!name.isEmpty() && (path.startsWith("pts_templates/") || path.startsWith("templates/"))
                                 && path.endsWith(".docx")) {
                             choices.add(new TemplateChoice(name, path));
                         }
