@@ -6,6 +6,7 @@ on:
     paths:
       - "app/build.gradle"
       - "app/src/main/java/com/alwaysasuspect/duckbait/Docx4jCompatibilityProbe.java"
+      - "app/src/androidTest/**"
       - ".github/workflows/docx4j-compatibility.yml"
   workflow_dispatch:
 
@@ -35,5 +36,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '9.8.2'
-      - name: Compile and dex Android app with docx4j
-        run: gradle assembleDebug --stacktrace
+      - name: Run DOCX to PDF conversion on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          script: gradle connectedDebugAndroidTest --stacktrace
