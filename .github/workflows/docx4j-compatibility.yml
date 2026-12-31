@@ -20,12 +20,17 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Install Android SDK packages
+      - name: Install available Android SDK packages
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+      - name: Adapt compile SDK for compatibility probe
+        run: |
+          # API 37 is not published in the runner's SDK repository yet.
+          # This changes only the ephemeral CI checkout, not the repository.
+          sed -i 's/compileSdk 37/compileSdk 36/; s/targetSdk 37/targetSdk 36/' app/build.gradle
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
