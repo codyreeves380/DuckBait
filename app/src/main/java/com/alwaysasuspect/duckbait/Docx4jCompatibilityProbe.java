@@ -5,7 +5,7 @@ import org.docx4j.convert.out.FOSettings;
 import org.docx4j.openpackaging.packages.WordprocessingMLPackage;
 
 /**
- * Compile-time probe only. This class does not participate in document generation.
+ * Compile-time probe only. Android compatibility workflow rerun marker. This class does not participate in document generation.
  * It verifies that docx4j and its FO export API can be resolved and dexed for Android.
  */
 final class Docx4jCompatibilityProbe {
