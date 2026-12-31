@@ -10,6 +10,7 @@ android {
         applicationId 'com.alwaysasuspect.duckbait'
         minSdk 26
         targetSdk 37
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         versionCode 1
         versionName '1.0'
     }
@@ -27,6 +28,10 @@ android {
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'com.google.android.material:material:1.9.0'
+
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:rules:1.6.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
 
     // Temporary compatibility probe: docx4j + Apache-licensed FO/PDF export.
     implementation 'org.docx4j:docx4j-JAXB-ReferenceImpl:8.3.15'
