@@ -16,6 +16,7 @@ android {
 
     // JAXB dependencies contain duplicate license and notice resources.
     // Exclude duplicate metadata from the APK; runtime classes are unaffected.
+    // This keeps the Android package merge deterministic.
     packaging {
         resources {
             excludes += ['META-INF/LICENSE.md', 'META-INF/NOTICE.md']
